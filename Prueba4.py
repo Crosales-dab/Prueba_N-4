@@ -26,4 +26,52 @@ def val_edad (edad):
     return edad.isdigit and int(edad) > 0
 
 def val_rendimiento (rendimiento):
-    return rendimiento.strip().isdigit()
+    return rendimiento.strip().isdigit() and 0 <= float(rendimiento) <= 10
+
+def agregar_atleta(lista_atletas):
+    nombre = input("Ingrese el nombre completo del atleta: ").strip()
+    edad = input("Ingrese la edad del atleta: ").strip()
+    rendimiento = input("Ingrese el rendimiento del atleta (0.0 - 10.0): ").strip()
+
+    if not val_nombre(nombre):
+        print("El nombre no debe estar vacio ni solo ser espacios en blanco")
+        return
+    if not val_edad(edad):
+        print("La edad debe ser un entero mayor que cero")
+        return
+    if not val_rendimiento(rendimiento):
+        print("La experiencia debe ser un número decimal entre 0.0 y 10.0 (incluidos)")
+        return
+
+    atleta = {
+        "nombre" = nombre,
+        "edad" = int(edad),
+        "rendimiento" = float(rendimiento),
+        "activo" = False,
+    }
+
+    lista_atletas.append(atleta)
+    print(f"Se agregó al atleta: '{nombre}'")
+
+def buscar_atleta(lista_atletas,nombre):
+    for posicion, atleta in enumerate(lista_atletas):
+        if atleta["nombre"] == nombre :
+            return posicion
+    return -1
+
+def eliminar_atleta(lista_atletas,nombre):
+    posicion = buscar_atleta(lista_atletas,nombre)
+    if posicion == -1 :
+        print(f"El atleta '{nombre}' no se encuentra registrado")
+    else:
+        lista_atletas.pop(posicion)
+        print("Se eliminó al atleta '{nombre}' correctamente")
+
+def actualizar_estado(lista_atletas):
+    for atleta in lista_atletas:
+        if atleta["rendimiento"] >= 7.5 :
+            atleta["activo"] = True
+
+def mostrar_atletas(atleta):
+    
+
