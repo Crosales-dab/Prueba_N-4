@@ -44,7 +44,7 @@ def agregar_atleta(lista_atletas):
         print("La edad debe ser un entero mayor que cero")
         return
     if not val_rendimiento(rendimiento):
-        print("La experiencia debe ser un número decimal entre 0.0 y 10.0 (incluidos)")
+        print("El rendimiento debe ser un número decimal entre 0.0 y 10.0 (incluidos)")
         return
 
     atleta = {
@@ -69,7 +69,7 @@ def eliminar_atleta(lista_atletas,nombre):
         print(f"El atleta '{nombre}' no se encuentra registrado")
     else:
         lista_atletas.pop(posicion)
-        print("Se eliminó al atleta '{nombre}' correctamente")
+        print(f"Se eliminó al atleta '{nombre}' correctamente")
 
 def actualizar_estado(lista_atletas):
     for atleta in lista_atletas:
@@ -82,10 +82,10 @@ def mostrar_atleta(atleta):
     else:
         estado = "INACTIVO"
 
-    print("Nombre: ", atleta["nombre"])
-    print("Edad: ", atleta["edad"])
-    print("Rendimiento: ", atleta["rendimiento"])
-    print("Estado: ", estado)
+    print("Nombre:",atleta["nombre"])
+    print("Edad:",atleta["edad"])
+    print("Rendimiento:",atleta["rendimiento"])
+    print("Estado:",estado)
     print("********************************************")
 
 def mostrar_atletas(lista_atletas):
