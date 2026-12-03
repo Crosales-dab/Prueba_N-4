@@ -72,6 +72,32 @@ def actualizar_estado(lista_atletas):
         if atleta["rendimiento"] >= 7.5 :
             atleta["activo"] = True
 
-def mostrar_atletas(atleta):
-    
+def mostrar_atleta(atleta):
+    if atleta["activo"]:
+        estado = "ACTIVO"
+    else:
+        estado = "INACTIVO"
 
+    print("Nombre: ", atleta["nombre"])
+    print("Edad: ", atleta["edad"])
+    print("Rendimiento: "), atleta["rendimiento"]
+    print("Estado: ", estado)
+
+def mostrar_atletas(lista_atletas):
+    actualizar_estado(lista_atletas)
+    print("=== LISTA DE ATLETAS ===")
+
+    if not lista_atletas:
+        print("No hay atletas registrados")
+    for atleta in lista_atletas:
+        mostrar_atleta(atleta)
+
+def main():
+    lista_atletas = []
+    ejecute = True
+
+    while ejecute:
+        mostrar_menu()
+        opcion = leer_opc()
+
+        match opc
