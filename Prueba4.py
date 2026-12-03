@@ -146,4 +146,5 @@ def main():
             case _:
                 print("Opción ingresada no válida, por favor ingresar un número entre 1 y 6.")
 
+#Inicialización del programa
 main()            
