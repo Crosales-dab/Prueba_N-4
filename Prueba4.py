@@ -100,4 +100,43 @@ def main():
         mostrar_menu()
         opcion = leer_opc()
 
-        match opc
+        match opcion:
+            case 1:
+                agregar_atleta(lista_atletas)
+            case 2:
+                if not lista_atletas:
+                    print("No se encuentran atletas registrados")
+                else:
+                    nombre = input("Ingrese el nombre del atleta a buscar: ").strip()
+                    posicion = buscar_atleta(lista_atletas, nombre)
+                    if posicion == -1:
+                        print("No hay ningun atleta registrado con ese nombre")
+                    else:
+                        print(f"Atleta encontrado en la posición: {posicion}")
+                        mostrar_atleta(lista_atletas[posicion])
+
+            case 3:
+                if not lista_atletas:
+                    print("No se encuentran atletas registrados")
+                else:
+                    nombre = input("Ingrese el nombre del atleta a eliminar: ").strip()
+                    eliminar_atleta(lista_atletas, nombre)
+
+            case 4:
+                if not lista_atletas:
+                    print("No se encuentran atletas registrados")
+                else:
+                    actualizar_estado(lista_atletas)
+                    print("Atletas actualizados")
+
+            case 5:
+                mostrar_atletas(lista_atletas)
+
+            case 6:
+                print("Gracias por usar el sistema. Vuelva Pronto")
+                ejecute = False
+
+            case _:
+                print("Opción ingresada no válida, por favor ingresar un número entre 1 y 6")
+
+main()            
