@@ -86,6 +86,7 @@ def mostrar_atleta(atleta):
     print("Edad: ", atleta["edad"])
     print("Rendimiento: ", atleta["rendimiento"])
     print("Estado: ", estado)
+    print("********************************************")
 
 def mostrar_atletas(lista_atletas):
     actualizar_estado(lista_atletas)
