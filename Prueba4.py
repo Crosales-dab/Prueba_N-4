@@ -106,9 +106,9 @@ def main():
         opcion = leer_opc()
 
         match opcion:
-            case 1:
+            case 1: #Agregar atleta
                 agregar_atleta(lista_atletas)
-            case 2:
+            case 2: #Buscar atleta
                 if not lista_atletas:
                     print("No se encuentran atletas registrados")
                 else:
@@ -120,24 +120,24 @@ def main():
                         print(f"Atleta encontrado en la posición: {posicion}")
                         mostrar_atleta(lista_atletas[posicion])
 
-            case 3:
+            case 3: #Eliminar atleta
                 if not lista_atletas:
                     print("No se encuentran atletas registrados")
                 else:
                     nombre = input("Ingrese el nombre del atleta a eliminar: ").strip()
                     eliminar_atleta(lista_atletas, nombre)
 
-            case 4:
+            case 4: #Actualizar estado atleta
                 if not lista_atletas:
                     print("No se encuentran atletas registrados")
                 else:
                     actualizar_estado(lista_atletas)
                     print("Atletas actualizados")
 
-            case 5:
+            case 5: #Mostrar atletas 
                 mostrar_atletas(lista_atletas)
 
-            case 6:
+            case 6: #Salida
                 print("Gracias por usar el sistema. Vuelva Pronto")
                 ejecute = False
 
