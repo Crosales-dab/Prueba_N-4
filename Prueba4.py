@@ -23,10 +23,14 @@ def val_nombre (nombre):
 
 def val_edad (edad):
     edad = edad.strip()
-    return edad.isdigit and int(edad) > 0
+    return edad.isdigit() and int(edad) > 0
 
-def val_rendimiento (rendimiento):
-    return rendimiento.strip().isdigit() and 0 <= float(rendimiento) <= 10
+def val_rendimiento(rendimiento):
+    try:
+        valor = float(rendimiento.strip())
+        return 0.0 <= valor <= 10.0
+    except ValueError:
+        return False
 
 def agregar_atleta(lista_atletas):
     nombre = input("Ingrese el nombre completo del atleta: ").strip()
@@ -44,10 +48,10 @@ def agregar_atleta(lista_atletas):
         return
 
     atleta = {
-        "nombre" = nombre,
-        "edad" = int(edad),
-        "rendimiento" = float(rendimiento),
-        "activo" = False,
+        "nombre" : nombre,
+        "edad" : int(edad),
+        "rendimiento" : float(rendimiento),
+        "activo" : False,
     }
 
     lista_atletas.append(atleta)
@@ -80,7 +84,7 @@ def mostrar_atleta(atleta):
 
     print("Nombre: ", atleta["nombre"])
     print("Edad: ", atleta["edad"])
-    print("Rendimiento: "), atleta["rendimiento"]
+    print("Rendimiento: ", atleta["rendimiento"])
     print("Estado: ", estado)
 
 def mostrar_atletas(lista_atletas):
