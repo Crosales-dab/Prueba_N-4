@@ -38,10 +38,10 @@ def agregar_atleta(lista_atletas):
     rendimiento = input("Ingrese el rendimiento del atleta (0.0 - 10.0): ").strip()
 
     if not val_nombre(nombre):
-        print("El nombre no debe estar vacio ni solo ser espacios en blanco")
+        print("El nombre no debe estar vacio ni solo ser espacios en blanco.")
         return
     if not val_edad(edad):
-        print("La edad debe ser un entero mayor que cero")
+        print("La edad debe ser un entero mayor que cero.")
         return
     if not val_rendimiento(rendimiento):
         print("El rendimiento debe ser un número decimal entre 0.0 y 10.0 (incluidos)")
@@ -66,15 +66,17 @@ def buscar_atleta(lista_atletas,nombre):
 def eliminar_atleta(lista_atletas,nombre):
     posicion = buscar_atleta(lista_atletas,nombre)
     if posicion == -1 :
-        print(f"El atleta '{nombre}' no se encuentra registrado")
+        print(f"El atleta '{nombre}' no se encuentra registrado.")
     else:
         lista_atletas.pop(posicion)
-        print(f"Se eliminó al atleta '{nombre}' correctamente")
+        print(f"Se eliminó al atleta '{nombre}' correctamente.")
 
 def actualizar_estado(lista_atletas):
     for atleta in lista_atletas:
         if atleta["rendimiento"] >= 7.5 :
             atleta["activo"] = True
+        else:
+            atleta["activo"] = False
 
 def mostrar_atleta(atleta):
     if atleta["activo"]:
@@ -110,38 +112,38 @@ def main():
                 agregar_atleta(lista_atletas)
             case 2: #Buscar atleta
                 if not lista_atletas:
-                    print("No se encuentran atletas registrados")
+                    print("No se encuentran atletas registrados.")
                 else:
                     nombre = input("Ingrese el nombre del atleta a buscar: ").strip()
                     posicion = buscar_atleta(lista_atletas, nombre)
                     if posicion == -1:
-                        print("No hay ningun atleta registrado con ese nombre")
+                        print("No hay ningun atleta registrado con ese nombre.")
                     else:
                         print(f"Atleta encontrado en la posición: {posicion}")
                         mostrar_atleta(lista_atletas[posicion])
 
             case 3: #Eliminar atleta
                 if not lista_atletas:
-                    print("No se encuentran atletas registrados")
+                    print("No se encuentran atletas registrados.")
                 else:
                     nombre = input("Ingrese el nombre del atleta a eliminar: ").strip()
                     eliminar_atleta(lista_atletas, nombre)
 
             case 4: #Actualizar estado atleta
                 if not lista_atletas:
-                    print("No se encuentran atletas registrados")
+                    print("No se encuentran atletas registrados.")
                 else:
                     actualizar_estado(lista_atletas)
-                    print("Atletas actualizados")
+                    print("Atletas actualizados.")
 
             case 5: #Mostrar atletas 
                 mostrar_atletas(lista_atletas)
 
             case 6: #Salida
-                print("Gracias por usar el sistema. Vuelva Pronto")
+                print("Gracias por usar el sistema. Vuelva Pronto.")
                 ejecute = False
 
             case _:
-                print("Opción ingresada no válida, por favor ingresar un número entre 1 y 6")
+                print("Opción ingresada no válida, por favor ingresar un número entre 1 y 6.")
 
 main()            
